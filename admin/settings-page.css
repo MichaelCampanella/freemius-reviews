@@ -1,0 +1,280 @@
+.fbk-wrap {
+    overflow: hidden; 
+    background: #f9f9f9; 
+    padding: 1rem;
+    border: 1px solid #ccd0d4;
+	border-radius: 8px;
+    margin: 1rem;
+    margin-left: 0; 
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.07);     
+}
+.fbk-settings-wrap {
+    margin: 0; 
+    padding: 0; 
+    overflow: hidden; 
+}
+.fbk-settings-left {
+	width: 960px;
+	float: left;
+	margin-right: 20px;
+    padding: 0; 
+}
+.fbk-settings-right {
+	float: left;
+	width: 300px;
+    padding: 0; 
+}
+.fbk-dashboard-box {
+    background: #fff;
+    padding: 1rem;
+    border: 1px solid #ccd0d4;
+	border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.07);
+    margin-bottom: 20px;
+
+    h2 {
+        margin: 0; 
+        margin-bottom: 20px!important;
+        border-left: 4px solid #3b82f6; padding-left: 8px;
+    }
+}
+.fbk-fr-credentials-buttons {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 8px;
+}
+
+.fbk-fr-clear-description {
+	margin-top: 8px !important;
+    font-size: 10px !important;
+}
+.fbk-fr-reviews-grid-wrap {
+    background: #fff;
+    padding: 1rem;
+    border: 1px solid #ccd0d4;
+	border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.07);
+    margin-bottom: 20px;
+    min-height: 900px;
+}
+.fbk-fr-reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+    margin-bottom: 15px;
+}
+
+.fbk-fr-review {
+    background: #fff;
+    padding: 1rem;
+    border: 1px solid #ccd0d4;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.07);
+    margin: 0; /* grid gap handles spacing */
+    display: flex;
+    flex-direction: column;
+}
+.fbk-fr-review-select {margin-bottom: 15px;}
+.fbk-fr-review-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.fbk-fr-review-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 3px #ccd0d4;
+}
+
+.fbk-fr-review-title-block {
+    display: flex;
+    flex-direction: column;
+    min-width: 0; /* allow text to wrap nicely */
+}
+
+.fbk-fr-review-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 0 4px;
+    color: #1d2327;
+}
+
+.fbk-fr-review-meta-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+    font-size: 12px;
+    color: #50575e;
+}
+
+.fbk-fr-review-name {
+    font-weight: 500;
+}
+
+.fbk-fr-review-job,
+.fbk-fr-review-company {
+    color: #6c757d;
+}
+
+.fbk-fr-review-company a {
+    color: #2271b1;
+    text-decoration: none;
+}
+
+.fbk-fr-review-company a:hover,
+.fbk-fr-review-company a:focus {
+    text-decoration: underline;
+}
+
+.fbk-fr-review-verified {
+    margin-left: 6px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background-color: #e7f5ea;
+    color: #198754;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* Space for review body and footer if present */
+.fbk-fr-review-text {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #3c434a;
+    margin: 0 0 10px;
+}
+
+.fbk-fr-review-footer {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #6c757d;
+}
+
+.fbk-fr-review-stars {
+    font-size: 13px;
+    color: #f1b400;
+}
+
+.fbk-fr-review-date {
+    opacity: 0.8;
+}
+
+.fbk-fr-review-profile {
+    font-size: 12px;
+    color: #2271b1;
+    text-decoration: none;
+}
+
+.fbk-fr-review-profile:hover,
+.fbk-fr-review-profile:focus {
+    text-decoration: underline;
+}
+
+/* Make the grid adapt on smaller screens inside wp-admin */
+@media (max-width: 1100px) {
+    .fbk-fr-reviews-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 782px) {
+    .fbk-fr-reviews-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* --- Reviews Header Flex Layout --- */
+.fbk-fr-reviews-header {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 12px;
+}
+
+/* Keep the heading tight in the row */
+.fbk-fr-reviews-header h2 {
+	margin: 0;
+	flex: 0 0 auto;
+}
+
+/* Push the timestamp and button to the right side */
+.fbk-fr-last-synced {
+	margin: 0 !important;
+	margin-left: auto !important;
+	font-size: 12px !important;
+	color: #6c757d;
+	white-space: nowrap;
+}
+
+/* Ensure the refresh form/button stays inline */
+.fbk-fr-refresh-form {
+	margin: 0;
+	flex: 0 0 auto;
+}
+
+/* WP adds margins around .submit; remove them for alignment */
+.fbk-fr-refresh-form .submit {
+	margin: 0;
+	padding: 0;
+}
+
+/* Align button vertically with text */
+.fbk-fr-refresh-form .button {
+	line-height: 1.2;
+	white-space: nowrap;
+}
+
+/* On narrow screens, allow wrapping cleanly */
+@media (max-width: 782px) {
+	.fbk-fr-reviews-header {
+		flex-wrap: wrap;
+	}
+	.fbk-fr-last-synced {
+		margin-left: 0 !important;
+		flex-basis: 100%;
+	}
+}
+
+/* --- Review Selection Actions (right-aligned) --- */
+.fbk-fr-reviews-actions {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 10px;
+	margin: 6px 0 14px;
+	font-size: 12px;
+	color: #6c757d;
+}
+
+.fbk-fr-reviews-actions a {
+	color: #2271b1;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.fbk-fr-reviews-actions a:hover,
+.fbk-fr-reviews-actions a:focus {
+	text-decoration: underline;
+}
+
+.fbk-fr-selected-count {
+	color: #50575e;
+	white-space: nowrap;
+}
+
+@media (max-width: 782px) {
+	.fbk-fr-reviews-actions {
+		justify-content: flex-start;
+		flex-wrap: wrap;
+	}
+}

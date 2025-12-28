@@ -1,0 +1,211 @@
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+
+.wp-block-freemius-reviews-freemius-reviews {border: none!important; overflow: hidden;}
+.fbk-fr-frontend {width: 100%!important; margin: 0!important; padding: 0!important;}
+
+/* Masonry (editor preview): use CSS Columns for true masonry flow */
+.fbk-fr-masonry {
+    width: 100%;
+	/* Fallback layout (you can keep your current grid/columns styles here if you want) */
+	display: block;
+
+	/* Older masonry proposal (if a browser ever supports it) */
+	display: grid;
+	grid-template-columns: repeat(var(--fbk-fr-cols, 3), minmax(0, 1fr));
+	grid-template-rows: masonry;
+	gap: var(--fbk-fr-gap, 16px);
+
+	/* New WebKit syntax (Safari TP 234+) */
+	display: grid-lanes;
+	position: relative; /* helps, though JS sets it too */
+}
+
+/* Tablet columns */
+@media (max-width: 960px) {
+	.fbk-fr-masonry {
+		grid-template-columns: repeat(var(--fbk-fr-cols-tablet, 2), minmax(0, 1fr));
+	}
+}
+
+/* Mobile columns */
+@media (max-width: 600px) {
+	.fbk-fr-masonry {
+		grid-template-columns: repeat(var(--fbk-fr-cols-mobile, 1), minmax(0, 1fr));
+	}
+}
+
+/* Slider (editor preview): horizontal scrolling track */
+.fbk-fr-slider {
+	display: block; 
+	width: 100%;
+	overflow-x: auto;
+	padding-bottom: 6px;
+}
+
+.fbk-fr-slider__track {
+	display: flex;
+	gap: var(--fbk-fr-gap, 16px);
+	scroll-snap-type: x mandatory;
+}
+
+.fbk-fr-slider__slide {
+	flex: 0 0 min(500px, 85%);
+	scroll-snap-align: start;
+}
+
+
+
+
+
+/* Card */
+.fbk-fr-card {
+	background: var(--fbk-fr-background, #f9f9f9);
+	display: block;
+	box-sizing: border-box;
+	gap: 10px;
+	padding: 14px;
+	width: 100%;
+	margin: 0;
+	border-width: var(--fbk-fr-card-border-width, 0px);
+	border-style: solid;
+	border-color: var(--fbk-fr-card-border-color, transparent);
+	border-radius: var(--fbk-fr-card-radius, 12px);
+	border-top-left-radius: var(
+		--fbk-fr-card-radius-tl,
+		var(--fbk-fr-card-radius, 12px)
+	);
+	border-top-right-radius: var(
+		--fbk-fr-card-radius-tr,
+		var(--fbk-fr-card-radius, 12px)
+	);
+	border-bottom-right-radius: var(
+		--fbk-fr-card-radius-br,
+		var(--fbk-fr-card-radius, 12px)
+	);
+	border-bottom-left-radius: var(
+		--fbk-fr-card-radius-bl,
+		var(--fbk-fr-card-radius, 12px)
+	);
+}
+.fbk-fr-card-inner {
+	margin: 0;
+	padding: 0;
+}
+
+.fbk-fr-card__title {
+	color: var(--fbk-fr-heading, #111827);
+}
+
+.fbk-fr-card__text {
+	color: var(--fbk-fr-text, inherit);
+}
+
+.fbk-fr-card__name,
+.fbk-fr-card__job,
+.fbk-fr-card__company {
+	color: var(--fbk-fr-author, inherit);
+}
+
+
+/* Shadow presets driven by wrapper attribute */
+.fbk-fr-block[data-card-shadow="off"] .fbk-fr-card { box-shadow: none; }
+.fbk-fr-block[data-card-shadow="subtle"] .fbk-fr-card { box-shadow: 0 6px 18px rgba(0,0,0,0.08); }
+.fbk-fr-block[data-card-shadow="strong"] .fbk-fr-card { box-shadow: 0 10px 30px rgba(0,0,0,0.14); }
+
+.fbk-fr-card__header {
+	display: flex;
+	gap: 12px;
+	align-items: flex-start;
+	margin-bottom: 10px;
+}
+
+.fbk-fr-card__avatar {
+	flex: 0 0 auto;
+}
+
+.fbk-fr-card__avatar img {
+	width: 85px;
+	height: 85px;
+	border-radius: 999px;
+	display: block;
+	object-fit: cover;
+	background: #f3f4f6;
+}
+
+.fbk-fr-card__meta {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.fbk-fr-card__rating {
+	font-size: 12px;
+	opacity: 0.9;
+	margin-bottom: 2px;
+}
+
+.fbk-fr-stars {
+	color: var(--fbk-fr-stars, #f69d0a);
+	letter-spacing: 1px;
+	white-space: nowrap;
+}
+
+.fbk-fr-card__title {
+	font-weight: 600;
+	margin-bottom: 4px;
+	line-height: 1.2;
+}
+
+.fbk-fr-card__byline {
+	font-size: 12px;
+	line-height: 1.35;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0;
+}
+
+.fbk-fr-card__company a {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.fbk-fr-card__verified {
+	margin-left: 8px;
+	padding: 2px 10px 2px 4px;
+	border-radius: 999px;
+	background: #ecfdf5;
+	background: color-mix(
+		in srgb,
+		var(--fbk-fr-verified, #047857) 12%,
+		transparent
+	);
+	color: var(--fbk-fr-verified, #047857);
+	font-weight: 600;
+	font-size: 11px;
+	white-space: nowrap;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.fbk-fr-card__verified svg {
+	width: 18px;
+	height: 18px;
+	flex: 0 0 auto;
+	fill: currentColor;
+	stroke: currentColor;
+}
+
+.fbk-fr-card__verified svg * {
+	fill: currentColor;
+	stroke: currentColor;
+}
+
+.fbk-fr-card__text {
+	font-size: 14px;
+	line-height: 1.55;
+}
